@@ -11,6 +11,23 @@
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
 
+## Frontend (React SPA)
+
+J’ai implémenté le frontend en **React** comme une SPA (Single Page Application) intégrée à Laravel.
+
+- J’ai configuré **Vite + React** via `vite.config.js` pour charger `resources/js/react/main.jsx` et `resources/css/app.css`.
+- J’ai créé la page d’entrée côté Laravel dans `resources/views/welcome.blade.php` avec un conteneur `#root` et l’inclusion du bundle React (Vite).
+- J’ai fait en sorte que Laravel serve toujours l’écran React grâce à `SpaController@index` et au fallback dans `routes/web.php` (`/{any}` renvoie la même vue).
+- J’ai géré la navigation côté client avec **React Router** dans `resources/js/react/App.jsx` :
+  - `/login` et `/register`
+  - `/livres` protégé par `ProtectedRoute` (redirection vers `/login` si pas de token).
+- Pour l’authentification, j’ai stocké le token dans le **localStorage** (`resources/js/react/auth/tokenStorage.js`) et j’ai ajouté automatiquement le header `Authorization: Bearer <token>` aux requêtes Axios (`resources/js/react/api/client.js`).
+- J’ai implémenté les pages :
+  - `Login.jsx` : appel `POST /api/login`, stockage du token, puis redirection vers `/livres`.
+  - `Register.jsx` : appel `POST /api/register`, stockage du token, puis redirection vers `/livres`.
+  - `Livres.jsx` : CRUD des livres via l’API (`GET/POST/PUT/DELETE /api/livres`) + déconnexion avec `POST /api/logout`.
+- Les formulaires (création/modification) sont mutualisés dans `LivreForm.jsx`.
+
 - [Simple, fast routing engine](https://laravel.com/docs/routing).
 - [Powerful dependency injection container](https://laravel.com/docs/container).
 - Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.

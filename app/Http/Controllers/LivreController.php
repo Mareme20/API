@@ -13,7 +13,6 @@ class LivreController extends Controller
      */
     public function index()
     {
-        $livres = Livre::all();
         return LivreResource::collection(Livre::all());
 
     }
@@ -41,9 +40,16 @@ class LivreController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(StoreLivreRequest $request, string $id)
     {
+        $livre = Livre::find($id);
+        if (!$livre) {
+            return response()->json(['message' => 'Livre non trouvé'], 404);
+        }
 
+        $livre->update($request->validated());
+
+        return new LivreResource($livre);
     }
 
     /**

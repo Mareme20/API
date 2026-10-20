@@ -13,6 +13,9 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+use App\Http\Controllers\SpaController;
+
+Route::get('/', [SpaController::class, 'index']);
+
+// SPA fallback: any unknown route serves the React app
+Route::get('/{any}', [SpaController::class, 'index'])->where('any', '.*');

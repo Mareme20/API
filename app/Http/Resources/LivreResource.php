@@ -19,6 +19,7 @@ class LivreResource extends JsonResource
         'auteur' => $this->auteur,
         'genre' => $this->genre ?? 'Non classe',
         'prix' => number_format($this->prix, 2).' FCFA',
+        'stock' => (int) $this->stock,
         'en_stock' => $this->stock > 0,
         'disponible' => $this->disponible,
         'cree_le' => $this->created_at->format('d/m/Y'),
